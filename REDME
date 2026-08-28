@@ -1,0 +1,107 @@
+# Financial Causality Extraction with LoRA
+
+This project fine-tunes and evaluates a Llama 3.1 8B model for English financial causality extraction. Given a financial text and a causal question, the model returns the extractive answer from the text.
+
+The project uses 4-bit quantization and LoRA fine-tuning. The current experiment configuration is V7: LoRA rank 16, alpha 32, learning rate `2e-4`, three epochs, and a maximum sequence length of 384.
+
+## Repository layout
+
+```text
+.
+├── English sub-task/                 # Original FinCausal English CSV data and dataset notes
+├── MSC project_fin/
+│   ├── data/                         # JSONL datasets and earlier evaluation results
+│   ├── datav2/                       # V2 train/dev/test datasets and error analyses
+│   └── src/
+│       ├── train_lora.py             # 4-bit LoRA training entry point
+│       ├── infer.py                  # Inference, answer anchoring, and evaluation
+│       ├── prompt.py                 # Prompt templates
+│       ├── utils.py                  # EM, recall, weighted F1, substring, and SAS metrics
+│       ├── data_transfer.py          # CSV/JSONL data conversion helper
+│       ├── split_dataset.py          # Dataset splitting helper
+│       └── *_difficulty*.py          # Difficulty labeling and analysis helpers
+├── requirements.txt
+└── .gitignore
+```
+
+## What is not included
+
+To make this repository practical to clone and publish, it does not include:
+
+- The Llama base-model weights (about 20 GB).
+- LoRA adapter weights, training checkpoints, and optimizer states.
+- The local Python virtual environment and generated archives.
+
+Before training or inference, place the required base model and LoRA adapter in the local paths specified in the scripts. Do not commit model weights to ordinary GitHub repositories. Store or download models separately and comply with their license and access terms.
+
+## Environment
+
+Training and 4-bit inference require a CUDA-capable NVIDIA GPU. The project was configured for an RTX 4090 environment. CPU-only and macOS environments can inspect or preprocess the data, but will not run the current 4-bit training/inference configuration without code changes.
+
+Python 3.10 or 3.11 is recommended.
+
+```bash
+git clone https://github.com/yuhangzhang0011-spec/MSC-fin-causal.git
+cd MSC-fin-causal
+
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Install a PyTorch build compatible with your CUDA version. If the generic `torch` installation does not detect your GPU, install the CUDA-specific PyTorch package using the official PyTorch instructions, then rerun `pip install -r requirements.txt`.
+
+## Configure local paths
+
+`train_lora.py`, `infer.py`, and `utils.py` currently use hard-coded AutoDL paths such as `/root/autodl-tmp/LLM/MSC_project_fin/`. Replace them with paths on your machine before running.
+
+At minimum, edit these constants:
+
+| Script | Constants to update |
+| --- | --- |
+| `MSC project_fin/src/train_lora.py` | `BASE_MODEL_PATH`, `OUTPUT_DIR`, `TRAIN_FILE`, `DEV_FILE` |
+| `MSC project_fin/src/infer.py` | `BASE_MODEL_PATH`, `LORA_PATH`, `TEST_FILE`, `OUTPUT_FILE` |
+| `MSC project_fin/src/utils.py` | the local path passed to `SentenceTransformer` in `get_sas_model()` |
+
+The expected local model layout is:
+
+```text
+MSC project_fin/models/
+├── base_llama_model/     # Llama 3.1 8B model files, tokenizer, and config
+└── lora_adapter_V7/      # Trained V7 LoRA adapter files
+```
+
+If no local semantic-similarity (SAS) model is configured, the project catches the loading error and reports SAS as `0.0`; the remaining metrics and inference flow still run.
+
+## Train
+
+After configuring paths and activating the environment:
+
+```bash
+cd "MSC project_fin/src"
+python train_lora.py
+```
+
+The script loads `datav2/train_label_v2.jsonl` and `datav2/dev_label_v2.jsonl`, fine-tunes the base model with LoRA, and saves the adapter and tokenizer to `OUTPUT_DIR`.
+
+## Run inference and evaluation
+
+```bash
+cd "MSC project_fin/src"
+python infer.py
+```
+
+`infer.py` loads the base model plus the V7 LoRA adapter, predicts answers for `datav2/test_label_v2.jsonl`, applies answer anchoring and post-processing, and writes a JSON report to `OUTPUT_FILE`.
+
+Reported metrics include exact match, substring hit rate, token recall, weighted F1, and semantic answer similarity (SAS). The JSON output also records raw and final predictions for each sample.
+
+## Data and attribution
+
+The English data is from the FinCausal 2026 shared task. Its supplied metadata is available in `English sub-task/readme-en.txt`; it identifies the dataset license as CC BY-NC-SA 4.0. Please retain the dataset attribution and follow its license conditions when sharing or using derivative work.
+
+## Notes for contributors
+
+- Keep tokens, passwords, and API keys out of the repository.
+- Keep model weights, checkpoints, virtual environments, generated output, and archives ignored by Git.
+- If you add a new experiment, document its dataset version, LoRA settings, base model, and output path.
