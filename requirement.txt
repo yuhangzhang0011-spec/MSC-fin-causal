@@ -1,0 +1,13 @@
+# Install a PyTorch build that matches your CUDA runtime first if necessary.
+torch>=2.1,<2.9
+transformers>=4.46,<5.0
+datasets>=2.19,<4.0
+peft>=0.12,<1.0
+accelerate>=0.30,<2.0
+bitsandbytes>=0.43,<1.0
+
+# Data processing and evaluation
+numpy>=1.24,<3.0
+pandas>=2.0,<3.0
+sentence-transformers>=3.0,<4.0
+safetensors>=0.4,<1.0
