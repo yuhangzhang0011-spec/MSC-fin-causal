@@ -1,0 +1,80 @@
+[
+  {
+    "id": 26,
+    "difficulty": "chain",
+    "question": "What are the effects of the recommendations made in this year's Board performance evaluation?",
+    "gold": "that all Directors are considered independent; and - all Directors should be proposed for reappointment at the 2017 AGM and annually thereafter",
+    "pred_raw": "the Board has agreed: - that all Directors are considered independent; and - all Directors should be proposed for reappointment at the 2017 AGM and annually thereafter",
+    "pred_final": "the Board has agreed: - that all Directors are considered independent; and - all Directors should be proposed for reappointment at the 2017 AGM and annually thereafter",
+    "exact_match": false,
+    "is_substring": true,
+    "recall": 0.8636,
+    "weighted_f1": 0.7755,
+    "sas": 0.951
+  },
+  {
+    "id": 27,
+    "difficulty": "chain",
+    "question": "What are the reasons the level of contributions required by HSBC will vary?",
+    "gold": "a number of risks, including: • investments delivering a return below that required to provide the projected plan benefits; HSBC Holdings plc Annual Report and Accounts",
+    "pred_raw": "investments delivering a return below that required to provide the projected plan benefits",
+    "pred_final": "investments delivering a return below that required to provide the projected plan benefits",
+    "exact_match": false,
+    "is_substring": true,
+    "recall": 0.4615,
+    "weighted_f1": 0.6154,
+    "sas": 0.5594
+  },
+  {
+    "id": 54,
+    "difficulty": "chain",
+    "question": "What does the greater efficiency of electricity compared to fuels in transport and thermal sectors entail?",
+    "gold": "electrification of the final energy demand facilitates meeting the three environmental objectives (reduction of carbon dioxide (CO2) emissions, penetration of renewable energies and energy efficiency)",
+    "pred_raw": "facilitates meeting the three environmental objectives (reduction of carbon dioxide (CO2) emissions, penetration of renewable energies and energy efficiency)",
+    "pred_final": "facilitates meeting the three environmental objectives (reduction of carbon dioxide (CO2) emissions, penetration of renewable energies and energy efficiency)",
+    "exact_match": false,
+    "is_substring": true,
+    "recall": 0.72,
+    "weighted_f1": 0.8182,
+    "sas": 0.7781
+  },
+  {
+    "id": 65,
+    "difficulty": "chain",
+    "question": "What led to production reaching 715 Kboe/d in 2018, which represents a 3% increase (+20.7 Kboe/d; +6.2 Kboe/d in liquids and 14.5 Kboe/d in gas) vs. 2017?",
+    "gold": "production in Libya and the launch of organic development projects in 2017 (Reggane in Algeria, Kinabalu in Malaysia, TROC and Juniper in Trinidad and Tobago, Shaw and Cayley in the United Kingdom and Sagari in Peru) and in 2018 (launch of the gas project Bunga Pakma in Malaysia and the connection of new wells in Marcellus in the United States), as well as the acquisition of the Visund field in Norway",
+    "pred_raw": "production in Libya and the launch of organic development projects in 2017 (Reggane in Algeria, Kinabalu in Malaysia, TROC and Juniper in Trinidad and Tobago, Shaw and Cayley in the United Kingdom and Sagari in Peru) and in 2018 (launch of",
+    "pred_final": "production in Libya and the launch of organic development projects in 2017 (Reggane in Algeria, Kinabalu in Malaysia, TROC and Juniper in Trinidad and Tobago, Shaw and Cayley in the United Kingdom and Sagari in Peru) and in 2018 (launch of",
+    "exact_match": false,
+    "is_substring": true,
+    "recall": 0.3803,
+    "weighted_f1": 0.4821,
+    "sas": 0.8822
+  },
+  {
+    "id": 145,
+    "difficulty": "chain",
+    "question": "What did these efforts, along with their competitive position, enable the CAF Group to do?",
+    "gold": "to close 2018 with contracts amounting to EUR 2,902 million, which contributed to an all-time high in our backlog of EUR 7,716 million; 3.7 times the Group's total sales in the rail and bus industries",
+    "pred_raw": "close 2018 with contracts amounting to EUR 2,902 million, which contributed to an all-time high in our backlog of EUR 7,716 million; 3.7 times the Group's total sales in the rail and bus industries",
+    "pred_final": "close 2018 with contracts amounting to EUR 2,902 million, which contributed to an all-time high in our backlog of EUR 7,716 million; 3.7 times the Group's total sales in the rail and bus industries",
+    "exact_match": false,
+    "is_substring": true,
+    "recall": 0.8571,
+    "weighted_f1": 0.8696,
+    "sas": 0.9728
+  },
+  {
+    "id": 197,
+    "difficulty": "chain",
+    "question": "What factors drove the 29.3% increase in cost per tonne to US$47.6?",
+    "gold": "i) lower volume of ore processed from development works ii) increases in the use of consumables, services and maintenance and iii) cost inflation (7.7%)",
+    "pred_raw": "lower volume of ore processed from development works",
+    "pred_final": "lower volume of ore processed from development works",
+    "exact_match": false,
+    "is_substring": true,
+    "recall": 0.3333,
+    "weighted_f1": 0.5,
+    "sas": 0.7636
+  }
+]
